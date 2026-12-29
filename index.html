@@ -1,0 +1,1196 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<title>万极 FDE 案例练习台 · 24 个企业 AI 场景</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+:root {
+  --ink: #10294b;
+  --blue: #1552ce;
+  --line: #d9e2ee;
+  --soft: #556783;
+  font:
+    16px/1.7 -apple-system,
+    BlinkMacSystemFont,
+    'PingFang SC',
+    'Microsoft Yahei',
+    sans-serif;
+  background: #f3f6fa;
+  color: var(--ink);
+}
+body,
+h1,
+h2,
+h3,
+p,
+fieldset {
+  margin: 0;
+}
+button,
+select,
+textarea,
+input {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+textarea,
+input[type='search'] {
+  cursor: text;
+}
+input[type='checkbox'] {
+  accent-color: var(--blue);
+  width: 17px;
+  height: 17px;
+  margin: 0 10px 0 0;
+  flex: none;
+}
+button,
+select {
+  border: 1px solid var(--line);
+  padding: 7px 14px;
+  border-radius: 6px;
+  background: white;
+  font-weight: 600;
+  font-size: 14px;
+  min-height: 41px;
+}
+button:hover {
+  border-color: #2363d4;
+}
+button:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+input:focus-visible {
+  outline: 3px solid #f4ac30;
+  outline-offset: 3px;
+}
+button.primary {
+  background: var(--blue);
+  color: white;
+  border-color: var(--blue);
+}
+button.primary:hover {
+  background: #0739a5;
+}
+.top {
+  background: #091f44;
+  color: white;
+}
+.wrap {
+  margin: auto;
+  width: min(92%, 1220px);
+}
+.top .wrap,
+.bar,
+.actions,
+.result-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 13px;
+  flex-wrap: wrap;
+}
+.top .wrap {
+  padding: 18px 0;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+.brand span {
+  font:
+    italic bold 26px Georgia,
+    serif;
+  color: #8bd6ff;
+}
+.brand h1 {
+  font-size: 18px;
+  font-weight: 580;
+}
+.tools {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+#output {
+  background: #c8e7ff;
+  color: #061c3f;
+  border: 0;
+}
+#progress {
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+main.wrap {
+  display: grid;
+  grid-template-columns: minmax(230px, 27%) 1fr;
+  gap: 32px;
+  margin-top: 28px;
+  align-items: start;
+}
+aside {
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  position: sticky;
+  top: 20px;
+  overflow: hidden;
+}
+.filter {
+  padding: 18px;
+  border-bottom: 1px solid var(--line);
+}
+label[for='sector'] {
+  font-weight: 650;
+  font-size: 17px;
+  display: block;
+  margin-bottom: 12px;
+}
+#sector,
+#find {
+  display: block;
+  width: 100%;
+  font-size: 15px;
+  border: 1px solid #cddbed;
+  border-radius: 5px;
+  padding: 8px;
+  color: var(--ink);
+  background: #fbfdff;
+  min-height: 41px;
+}
+#find {
+  margin-top: 9px;
+}
+#catalog {
+  display: grid;
+  grid-auto-rows: min-content;
+  padding: 5px 7px 12px;
+  max-height: calc(100vh - 234px);
+  overflow: auto;
+  gap: 3px;
+}
+#catalog button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-align: left;
+  padding: 11px 10px;
+  line-height: 1.5;
+  font-size: 15px;
+  border: 0;
+  font-weight: 520;
+}
+#catalog button i {
+  font: 500 13px Arial;
+  color: #627590;
+}
+#catalog button em {
+  margin-left: auto;
+  color: #007757;
+  font-style: normal;
+  font-weight: 700;
+}
+#catalog button[aria-current='true'],
+#catalog button:hover {
+  background: #e7f0ff;
+  color: #1049ca;
+  font-weight: 650;
+}
+#catalog button[aria-current='true'] i {
+  color: inherit;
+}
+#catalog p {
+  padding: 12px;
+  font-size: 14px;
+}
+#case {
+  min-width: 0;
+}
+#crumb {
+  color: var(--blue);
+  font-size: 15px;
+  font-weight: 650;
+}
+.bar small {
+  color: #536a89;
+  font-size: 13px;
+}
+h2 {
+  font-size: clamp(27px, 3vw, 42px);
+  line-height: 1.33;
+  margin: 11px 0 13px;
+  letter-spacing: -0.035em;
+}
+#story {
+  font-size: clamp(17px, 1.55vw, 21px);
+  line-height: 1.75;
+  max-width: 42em;
+}
+article {
+  padding: 23px 27px;
+  border-radius: 10px;
+  background: white;
+  border: 1px solid var(--line);
+  margin-top: 18px;
+}
+.heading {
+  font-size: 19px;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  font-weight: 650;
+  margin-bottom: 9px;
+  line-height: 1.5;
+}
+.heading b {
+  font: bold 14px Arial;
+  color: var(--blue);
+}
+#brief {
+  color: var(--soft);
+  font-size: 16px;
+}
+#exercise {
+  font-size: 18px;
+  font-weight: 640;
+  line-height: 1.55;
+  margin-bottom: 14px;
+}
+#answers {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+#answers button {
+  display: flex;
+  align-items: center;
+  padding: 13px;
+  text-align: left;
+  font-size: 15px;
+  font-weight: 550;
+  line-height: 1.5;
+}
+#answers button b {
+  margin-right: 12px;
+  flex: none;
+  font-weight: bold;
+}
+#answers .yes {
+  background: #eafbf4;
+  color: #075f40;
+  border-color: #39a47f;
+}
+#answers .no {
+  background: #fff2ea;
+  color: #8e3f13;
+  border-color: #e19864;
+}
+#why:not(:empty) {
+  margin-top: 15px;
+  padding: 15px 18px;
+  background: #f1f6ff;
+  border-left: 3px solid var(--blue);
+}
+#why strong {
+  color: #1149b6;
+}
+#rules {
+  border: 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  padding: 0;
+  gap: 10px;
+  margin: 14px 0;
+}
+#rules label {
+  display: flex;
+  align-items: center;
+  padding: 13px;
+  background: #f4f7fc;
+  cursor: pointer;
+  line-height: 1.5;
+  font-size: 15px;
+  border-radius: 6px;
+}
+#rules label:has(:checked) {
+  background: #e9f2ff;
+  color: #1049ae;
+}
+.route {
+  padding: 14px 16px;
+  background: #fff6e7;
+  color: #7f4612;
+  border-radius: 6px;
+}
+.route.ok {
+  color: #0b6148;
+  background: #e7f8ef;
+}
+.route span {
+  display: block;
+  font-size: 14px;
+}
+.hint {
+  font-size: 14px;
+  color: var(--soft);
+}
+.notes {
+  width: 100%;
+  margin-top: 12px;
+  min-height: 96px;
+  border: 1px solid #cbd8eb;
+  border-radius: 5px;
+  padding: 12px 14px;
+  background: #fbfcff;
+  resize: vertical;
+}
+.actions {
+  margin: 22px auto;
+}
+.actions span {
+  font-size: 13px;
+  color: var(--soft);
+}
+footer {
+  font-size: 13px;
+  color: var(--soft);
+  text-align: center;
+  margin: 24px 0;
+  padding: 12px;
+}
+#reset {
+  min-height: 36px;
+  color: #194c9e;
+  padding: 5px 10px;
+  line-height: 1.5;
+}
+#blank {
+  background: white;
+  border-radius: 9px;
+  border: 1px solid var(--line);
+  padding: 24px;
+}
+#blank button {
+  margin-top: 13px;
+}
+@media (max-width: 860px) {
+  main.wrap {
+    gap: 19px;
+    grid-template-columns: 226px minmax(0, 1fr);
+  }
+  #answers,
+  #rules {
+    grid-template-columns: 1fr;
+  }
+  #rules label {
+    padding: 11px;
+  }
+  article {
+    padding: 20px;
+  }
+  .heading {
+    font-size: 18px;
+  }
+}
+@media (max-width: 700px) {
+  .top .wrap {
+    gap: 10px;
+    padding: 13px 0;
+  }
+  .brand span {
+    font-size: 22px;
+  }
+  .brand h1 {
+    font-size: 16px;
+  }
+  .tools {
+    width: 100%;
+    justify-content: space-between;
+  }
+  .top button {
+    padding: 5px 12px;
+    min-height: 37px;
+  }
+  main.wrap {
+    display: block;
+    margin-top: 16px;
+  }
+  aside {
+    position: static;
+    margin-bottom: 20px;
+  }
+  .filter {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding: 10px;
+    gap: 8px;
+  }
+  .filter label {
+    display: none;
+  }
+  #find {
+    margin-top: 0;
+    min-width: 0;
+  }
+  #catalog {
+    display: flex;
+    padding: 9px;
+    max-height: none;
+    gap: 8px;
+  }
+  #catalog button {
+    white-space: nowrap;
+    padding: 8px;
+    min-height: 40px;
+    font-size: 14px;
+  }
+  #case {
+    scroll-margin-top: 14px;
+  }
+  #story {
+    font-size: 16px;
+  }
+  #crumb {
+    font-size: 14px;
+  }
+  article {
+    padding: 18px 15px;
+  }
+  #brief,
+  #exercise,
+  .route,
+  #why {
+    font-size: 15px;
+  }
+  .heading {
+    font-size: 17px;
+  }
+  .actions span {
+    order: 3;
+    flex-basis: 100%;
+    text-align: center;
+  }
+  .actions button {
+    font-size: 14px;
+  }
+  .result-bar button {
+    font-size: 13px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    scroll-behavior: auto !important;
+  }
+}
+</style>
+
+</head>
+<body>
+
+<header class="top">
+
+ <div class="wrap"><div class="brand"><span>Vantage</span><h1>万极 FDE 案例练习台</h1></div>
+ <div class="tools"><span id="progress" aria-live="polite">已作答 0 / 24</span><button id="output" type="button">导出练习记录 ↓</button></div></div>
+
+</header>
+
+
+<main class="wrap">
+
+ 
+<aside aria-label="案例目录">
+
+  <div class="filter"><label for="sector">24 个业务场景</label><select id="sector" aria-label="业务类别"><option value="">全部场景</option></select><input type="search" id="find" placeholder="搜业务关键词" aria-label="搜索案例"></div>
+  
+<nav id="catalog" aria-label="练习题列表">
+
+</nav>
+
+ 
+</aside>
+
+ 
+<section id="case" aria-labelledby="name">
+
+  <div class="bar"><span id="crumb"></span><small>模拟业务练习</small></div>
+  <h2 id="name" tabindex="-1"></h2>
+  <p id="story"></p>
+  
+<article>
+
+   <h3 class="heading"><b>01</b>你会怎么验收？</h3>
+   <p id="exercise"></p>
+   <div id="answers" role="group" aria-label="选择答案"></div>
+   <p id="why" role="status"></p>
+  
+</article>
+
+  
+<article>
+
+   <h3 class="heading"><b>02</b><span id="tool"></span></h3><p id="brief"></p>
+   <div class="result-bar" style="margin-top:15px"><p class="hint">勾选已满足的条件，观察下一步如何变化。</p><button id="reset">恢复原条件</button></div>
+   <fieldset id="rules" aria-label="模拟验收条件"></fieldset>
+   <div id="route" class="route" role="status"></div>
+  
+</article>
+
+  
+<article>
+
+   <h3 class="heading"><b>03</b>把决定交给下一位同事</h3>
+   <label class="hint" for="notes">写下判断依据、需要谁确认，以及哪一项变动后要重算。</label>
+   <textarea id="notes" class="notes" placeholder="我会先核对…… 如果…… 我会请……" maxlength="2400"></textarea>
+  
+</article>
+
+  <div class="actions"><button id="prev">← 上一题</button><span>仅本页暂存，关闭前请导出记录。</span><button id="next" class="primary">下一题 →</button></div>
+ 
+</section>
+
+ <div id="blank" hidden><p>没有符合条件的案例。可以换个关键词，或返回全部场景。</p><button type="button" id="clear">查看全部</button></div>
+
+</main>
+
+
+<footer>
+Vantage 万极　·　AI Business FDE　/　公开练习版
+</footer>
+
+
+<script>
+'use strict';
+const cases = [
+  {
+    group: '制造与工程',
+    title: '制造业经验传承',
+    tool: '带教问答台',
+    pain: '新员工问交班时要记哪些异常，老班长的习惯和新版手册不一样。',
+    how: '把交班记录、师傅口述与现行制度分开检索。回答附带原文出处，找不到依据的事项交回班组长。',
+    q: '两份交班规定同时被搜到，能直接用上传更晚的那份吗？',
+    a: '不行，先查生效时间和适用岗位',
+    b: '可以，上传时间最新就优先',
+    why: '上传日期只能说明资料何时进入系统。需要先确认哪条规定对这个岗位生效，再让新人用自己的话复述一遍。',
+    id: 1,
+    right: 0,
+    rules: ['手册仍在有效期内', '交接岗位匹配', '口述与手册一致'],
+    flags: '110',
+    block: '由班组长确认交班要求',
+    pass: '起草带出处的交班提示',
+  },
+  {
+    group: '政企与专业服务',
+    title: '车管网办审核',
+    tool: '收件与退回工作台',
+    pain: '同一申请补交了第二版表格，审核员仍在看第一版的截图。',
+    how: '把收件批次、证明页和审核意见关联起来。补件后标出变化的字段，给复核人保留两版原件。',
+    q: '原表缺签名，新表已补齐，旧版退回意见怎么处理？',
+    a: '覆盖旧记录，免得再看错',
+    b: '保留历史，重新检查新表',
+    why: '旧意见说明当时为什么退件。保留原件和处理记录，让审核员在新版本上重新判断，才能解释两次结果的区别。',
+    id: 2,
+    right: 1,
+    rules: ['补件对应本次申请', '必要页面齐全', '新版已重新审阅'],
+    flags: '101',
+    block: '列出缺页和需要复查的字段',
+    pass: '提交审核员二次确认',
+  },
+  {
+    group: '政企与专业服务',
+    title: '诉讼案件整理',
+    tool: '案件证据工作室',
+    pain: '一笔汇款后来被重新分配，卷宗里的旧邮件和新记录指向不同金额。',
+    how: '按收卷批次整理邮件、合同与付款记录，让每个金额都能跳回对应文件，分歧单独交给律师。',
+    q: '新邮件改了款项归属，原有金额汇总还能沿用吗？',
+    a: '重算受影响的项目，列出前后差异',
+    b: '只更新邮件摘要，汇总不动',
+    why: '先保留两份说法和对应原件，再由经办人确定采用哪份。受影响的汇总与引用也要同步更新。',
+    id: 3,
+    right: 0,
+    rules: ['收卷批次可回查', '款项分配已确认', '金额汇总已重算'],
+    flags: '100',
+    block: '请经办人核对原始来件',
+    pass: '生成证据索引与差异表',
+  },
+  {
+    group: '政企与专业服务',
+    title: '城市规划研判',
+    tool: '地块条件比对台',
+    pain: '地块台账已经更新，一份限制区图层还没有交齐。',
+    how: '把测绘版本、地块编号与限制条件并排展示，地图与台账同步更新，缺件位置直接标出。',
+    q: '图层里查不到限制记录，能把这一项写成“无限制”吗？',
+    a: '先标记资料缺失，补齐再判断',
+    b: '可以，检索结果为空',
+    why: '资料未交和查过确实没有限制，是两种不同状态。把缺哪一份图层、涉及哪块地写清楚，后续才知道从哪里接着查。',
+    id: 4,
+    right: 0,
+    rules: ['地块编号一致', '测绘版本已确认', '限制图层已收齐'],
+    flags: '110',
+    block: '请项目负责人补齐资料',
+    pass: '生成有出处的条件摘要',
+  },
+  {
+    group: '内容与营销',
+    title: '跨境达人合作',
+    tool: '达人履约与结算台',
+    pain: '达人已回复、样品已寄出，有些视频还没有上线，结算表里却混在了一起。',
+    how: '把邀约、寄样、发布和收款拆开记录。将商品、达人和每次合作对应起来，按阶段列出缺失凭据。',
+    q: '对方已经回复报价，这次合作能算完成履约吗？',
+    a: '等交付记录与约定相符再计入',
+    b: '能，双方已经建立联系',
+    why: '回复只能证明联系已经发生。要检查约定的交付物和实际发布记录，结算还要另看对应凭据。',
+    id: 5,
+    right: 0,
+    rules: ['寄样记录可追踪', '发布凭据完整', '结算条件已确认'],
+    flags: '100',
+    block: '向执行人追问缺少的凭据',
+    pass: '加入结算复核清单',
+  },
+  {
+    group: '供应链与零售',
+    title: '跨境物流装载',
+    tool: '装载方案比较器',
+    pain: '一批货到场复测后尺寸变了，仓库手里还有旧版装载清单。',
+    how: '将车辆、货件和测量批次绑定，按规则计算多套候选方案。现场调整后重新比较装载清单。',
+    q: '一件货的尺寸有变，整车总重量没变，原方案可以继续用吗？',
+    a: '可以，重量没超',
+    b: '重新检查空间占用与受影响的货件',
+    why: '重量只是一个条件。新尺寸可能改变摆放方式和剩余空间，需要依据最新测量记录复算，再由现场负责人确认。',
+    id: 6,
+    right: 1,
+    rules: ['测量数据已更新', '旧清单已作废', '新方案经现场确认'],
+    flags: '010',
+    block: '标记需重新比对的货件',
+    pass: '导出现场确认过的清单',
+  },
+  {
+    group: '研发与运营',
+    title: '研发需求协作',
+    tool: '规格与分歧管理台',
+    pain: '产品文档、评审纪要和测试任务，分别写了三个交付标准。',
+    how: '让 AI 摘出不同说法，按需求项展示出处和影响范围。负责人选定版本后，同步检查受影响的测试任务。',
+    q: '会议里提了新口径，还没人拍板，测试用例跟着改吗？',
+    a: '把纪要当作最终决定',
+    b: '保留当前版本，登记分歧和负责人',
+    why: '会议中的建议需要经过确认。把分歧、决定和生效版本分别留存，测试人员才能判断自己具体该测哪一版。',
+    id: 7,
+    right: 1,
+    rules: ['评审分歧已确认', '规格版本已生效', '测试任务已同步'],
+    flags: '001',
+    block: '请需求负责人确认当前版本',
+    pass: '生成本次交付检查表',
+  },
+  {
+    group: '供应链与零售',
+    title: '工业物料采购',
+    tool: '物料查找与采购台',
+    pain: '维修单按“个”提需求，仓库按“箱”记库存，采购系统里还有一张在途订单。',
+    how: '先把别名归到物料编码，再统一包装单位，核对库存和未到货订单，列出仍需采购的缺口。',
+    q: '需求 30 个，仓库 2 箱，每箱 10 个，另有 10 个已下单且能按时到。还缺多少？',
+    a: '按题设暂时不缺',
+    b: '还要采购 10 个',
+    why: '先把 2 箱换算成 20 个，再加入可按时到货的 10 个。最后核实物料规格与订单状态，避免把同一批货重复计入。',
+    id: 8,
+    right: 0,
+    rules: ['物料编码一致', '包装单位已换算', '在途数量已确认'],
+    flags: '101',
+    block: '请采购核对箱规和在途单号',
+    pass: '计算剩余采购缺口',
+  },
+  {
+    group: '流程与财务',
+    title: '差旅报销复核',
+    tool: '差旅凭据工作台',
+    pain: '出差申请改了日期，住宿发票也补交了一版。经办人很难看出原审核结论还剩哪些有效。',
+    how: '把申请、预算、票据和制度条款逐一关联。材料变动时，单独列出受影响的项目和原始依据。',
+    q: '住宿金额有更正，之前通过的汇总应该怎么办？',
+    a: '只改发票附件，保留旧汇总',
+    b: '重算相关行，再交经办人复核',
+    why: '金额调整会影响小计和预算比较。保留上次通过的记录，把新结果与变动原因一起交给经办人。',
+    id: 9,
+    right: 0,
+    rules: ['申请日期已核实', '补正票据已关联', '汇总数据已重算'],
+    flags: '110',
+    block: '退回经办人补全金额依据',
+    pass: '生成新旧金额差异表',
+  },
+  {
+    group: '流程与财务',
+    title: '零售门店对账',
+    tool: '收银与结算核对台',
+    pain: '收银系统和商场的结算总额一致，逐笔核对时却有两笔金额对不上。',
+    how: '按订单号匹配流水，由程序验证金额与流水唯一性。AI 整理异常原因，把差异和原始凭据交给财务。',
+    q: '一笔少收 200 元，另一笔多收 200 元，能直接销账吗？',
+    a: '分别列为异常，回看两笔原始记录',
+    b: '可以，合计没有差异',
+    why: '相反方向的差额会在汇总时抵消。逐笔对照才能找到问题，页面下方的三组样本还可以试出另一种错误。。同一笔流水也只能使用一次，避免重复匹配。',
+    id: 10,
+    right: 1,
+    rules: ['每笔订单都能匹配', '每笔金额相符', '每个流水号只用一次'],
+    flags: '101',
+    block: '将异常订单交给财务逐笔查验',
+    pass: '进入财务销账复核',
+  },
+  {
+    group: '内容与营销',
+    title: '外贸资料交付',
+    tool: '多语产品资料台',
+    pain: '商品参数改过一轮，海外客户拿到的旧版表格仍然带着过期描述。',
+    how: '将每项规格关联到来源和客户模板，区分通用资料与获准外发的内容。变更后标出需要重做的文件。',
+    q: '某张图撤回授权，过去通过的交付包还能再次发出吗？',
+    a: '暂停发送，检查引用并重新生成',
+    b: '可以，历史审批已经通过',
+    why: '先查哪些文件引用了这张图，再用当前可用的素材重新导出。外发前还要确认接收方、语言与版本。',
+    id: 11,
+    right: 1,
+    rules: ['产品版本已锁定', '图片外发授权有效', '客户模板已确认'],
+    flags: '101',
+    block: '请资料管理员查明授权或版本',
+    pass: '生成本次外发预览',
+  },
+  {
+    group: '内容与营销',
+    title: '鞋服电商商品图',
+    tool: '商品图制作与审片台',
+    pain: '同一款衣服要换几组场景，运营担心生成图把领型、颜色和标志一起改掉。',
+    how: '把商品原图和生成版本并排，拆出允许调整的背景、光线以及必须保留的商品细节，记录人工复核结果。',
+    q: '画面更漂亮了，但衣领和原图不一样，能直接上架吗？',
+    a: '可以，整体风格保持一致',
+    b: '退回重做，并注明衣领变化',
+    why: '商品特征属于验收条件。逐项对比原图，在修改单里写清哪一处有偏差，比一句“再做得像一点”更容易执行。',
+    id: 12,
+    right: 0,
+    rules: ['商品细节与原图相符', '背景修改符合要求', '审片人已签字'],
+    flags: '010',
+    block: '按差异位置退回制作人员',
+    pass: '转交运营确认上架',
+  },
+  {
+    group: '研发与运营',
+    title: '维保记录归档',
+    tool: '项目档案检查台',
+    pain: '多处项目同时交回检查单，文件名写着本月，里面却夹着别处的照片。',
+    how: '用项目、设备编号和月份组织原件，逐项比对记录。错件、补件和人工确认分别留痕。',
+    q: '照片月份正确，设备编号却属于另一个项目，算资料齐了吗？',
+    a: '先算齐，回头再改文件名',
+    b: '列为错件，保留并请求补交',
+    why: '先核实原件对应的项目和设备。仅改文件名会掩盖错配，补件应当关联原记录，交给负责人确认。',
+    id: 13,
+    right: 0,
+    rules: ['项目名称正确', '设备编号相符', '所属月份正确'],
+    flags: '101',
+    block: '退回错件，保留补件记录',
+    pass: '归入对应项目的资料目录',
+  },
+  {
+    group: '政企与专业服务',
+    title: '国企采购预审',
+    tool: '专家规则与审批台',
+    pain: '采购部门调整了某类申请的审查规则，一批旧申请还在流程中。',
+    how: '把专家经验拆为可查的适用条件、发布范围和版本。在预审结果旁边展示命中的条款与所缺资料。',
+    q: '一条新规则只在甲部门试用，乙部门也自动切换吗？',
+    a: '统一切换，方便集中管理',
+    b: '仍按乙部门已生效的规则审查',
+    why: '适用范围和生效时间都要满足。规则更新时还要明确在途申请是否需要重审，并留下版本记录。',
+    id: 14,
+    right: 0,
+    rules: ['规则已经发布', '部门在适用范围内', '申请日期落在有效期内'],
+    flags: '101',
+    block: '暂停套用这条规则，请负责人复核',
+    pass: '按适用条件预审',
+  },
+  {
+    group: '内容与营销',
+    title: '本地生活短视频',
+    tool: '门店内容生产台',
+    pain: '几家门店同时做促销，脚本、口播和剪辑素材很容易串店。',
+    how: '拿门店资料、菜品清单与活动单生成分镜，把门店、活动日期和画面逐项关联，交片前复查。',
+    q: '店长只说“下周做活动”，脚本可以提前写具体截止日期吗？',
+    a: '沿用上一家门店的截止日期',
+    b: '先留下日期空缺，请本店确认',
+    why: '把还没确认的日期单独列出来。先完成不受影响的镜头，再让门店确认活动范围和日期，避免发布错误信息。',
+    id: 15,
+    right: 0,
+    rules: ['画面对应该门店', '菜品名称已确认', '活动日期有明确依据'],
+    flags: '110',
+    block: '列出需向门店确认的信息',
+    pass: '生成交片前检查单',
+  },
+  {
+    group: '研发与运营',
+    title: '电信运营指标',
+    tool: '运营数据分析台',
+    pain: '周报里一处指标突然变差，原始表里同一时段还记有维护作业。',
+    how: '统一指标定义和统计范围，将维护时间、异常记录与看板汇总对应，保留修订前后的差异。',
+    q: '两个区域采用不同的排除规则，能直接根据数值排名吗？',
+    a: '直接排名，在末尾解释',
+    b: '先统一统计范围，再比较结果',
+    why: '比较之前要写清分母、时间窗口和排除条件。保留调整前后的数值，业务负责人才能解释排名为何发生变化。',
+    id: 16,
+    right: 0,
+    rules: ['汇总时段一致', '指标分母一致', '维护期处理方式一致'],
+    flags: '100',
+    block: '先请数据负责人统一口径',
+    pass: '生成同口径对比表',
+  },
+  {
+    group: '制造与工程',
+    title: '非标制造售前',
+    tool: '图纸询价与工程报价台',
+    pain: '客户发来图纸和几轮补充消息，销售准备报价，工程师发现有两个尺寸说法。',
+    how: '从图纸和往来记录提取规格并标回出处，把冲突项交给工程确认，再按确认版本生成报价。',
+    q: '新消息改了尺寸，却没标明适用哪张图，先报哪个版本？',
+    a: '标出冲突，确认图号和版本后再报',
+    b: '按最后一条消息直接报价',
+    why: '先把两个尺寸对应的图号、版本和位置列出来。工程确认以后再更新受影响的报价项，并保留修改前后的依据。',
+    id: 17,
+    right: 1,
+    rules: ['询价图号一致', '工程规格已确认', '报价采用当前版本'],
+    flags: '100',
+    block: '向工程人员提交差异清单',
+    pass: '生成带版本号的报价草稿',
+  },
+  {
+    group: '流程与财务',
+    title: '销售回款与提成',
+    tool: '净回款核算台',
+    pain: '销售订单、实际回款和退款分散在几张表里，月底的提成口径对不上。',
+    how: '把订单与实际到账记录逐笔对应，扣除按约定应冲减的退款，单列无法确认归属的款项。',
+    q: '按当期净回款计提，到账 8 万元、同期退回 1 万元，计提基数是多少？',
+    a: '7 万元',
+    b: '8 万元',
+    why: '按题设，计提基数是实际到账减去当期应扣退款。每项金额都要能回到对应流水，未确认的款项另列。',
+    id: 18,
+    right: 1,
+    rules: ['回款可关联订单', '退款归属已确认', '提成规则已生效'],
+    flags: '101',
+    block: '把归属不清的款项单列复核',
+    pass: '按净回款试算计提基数',
+  },
+  {
+    group: '内容与营销',
+    title: '消费品包装审稿',
+    tool: '包装版本审校台',
+    pain: '背面的数据已经更正，正面卖点和旧设计稿可能还用着之前的数值。',
+    how: '把每版包装的正反面与最新确认的数据表关联，标出变化的字段及其在画面中的位置。',
+    q: '背面的一项数值更正后，审稿人还要看什么？',
+    a: '只检查改过的那一格',
+    b: '复查引用它的文案、图表和其他版面',
+    why: '一个数字可能在多个位置出现。先列出所有引用，再逐个检查正反面与导出稿，保留审稿人确认的版本。',
+    id: 19,
+    right: 0,
+    rules: ['数据来源已确认', '正面文案已复查', '背面信息已更新'],
+    flags: '101',
+    block: '交给审稿人核对遗漏位置',
+    pass: '生成送审对照稿',
+  },
+  {
+    group: '研发与运营',
+    title: '制造经营看板',
+    tool: '经营数据追溯台',
+    pain: '老板看到交付进度落后，各岗位给出的原因和统计范围却不一样。',
+    how: '把原始导出、岗位补充和计算口径连到同一张看板。点击汇总指标就能查看构成明细和来源。',
+    q: '岗位补交了漏记的一批订单，为什么要保留旧看板？',
+    a: '只保留新看板，避免出现两个数',
+    b: '方便解释补交前后指标为何变化',
+    why: '保留两个时间点的快照与补交清单，能分清业务真的变动了多少、其中多少来自数据修正。',
+    id: 20,
+    right: 0,
+    rules: ['业务台账已补齐', '计算口径相同', '前后快照均可回查'],
+    flags: '011',
+    block: '请岗位负责人解释数据差异',
+    pass: '汇总经营变化和补录影响',
+  },
+  {
+    group: '制造与工程',
+    title: '建筑图纸交付',
+    tool: '设计变更追踪台',
+    pain: '建筑专业发来第二版平面图，其他专业还在按第一版条件作图。',
+    how: '把需求、图纸编号、专业条件和变更通知连起来。新版发布后列出受影响的图纸与接收人。',
+    q: '平面图有改动，设计团队应该先检查哪一批交付物？',
+    a: '核对引用旧版条件的相关图纸',
+    b: '只看文件名里有“新版”的图纸',
+    why: '从变更影响的专业条件入手，追到引用这些条件的图纸和负责人，再逐项确认是否需要更新和重新交付。',
+    id: 21,
+    right: 1,
+    rules: ['变更关联原图', '关联专业图已同步', '接收人已确认版本'],
+    flags: '100',
+    block: '列明受影响的图纸及接收人',
+    pass: '生成带版本号的交付目录',
+  },
+  {
+    group: '供应链与零售',
+    title: '跨境电商补货',
+    tool: '双仓库存联动台',
+    pain: '两个仓库共用供应商，一批在途货刚入库，采购表却还在重复计算这批货。',
+    how: '合并销售窗口、订单占用、在途和库存快照。每次到货后按商品和仓库重算缺口，保留采购接手记录。',
+    q: '一批 50 件的货已全部入库，还能把它算进可用的在途数量吗？',
+    a: '不能，从在途转入现货，只算一次',
+    b: '能，采购单和入库单各算一份',
+    why: '同一批货换了状态，数量并没有翻倍。用采购单与入库记录核对，然后在对应仓库更新可用数量。',
+    id: 22,
+    right: 1,
+    rules: ['在途状态已更新', '仓库实物已入账', '重复数量已排除'],
+    flags: '010',
+    block: '核对入库单与原采购记录',
+    pass: '重新计算补货缺口',
+  },
+  {
+    group: '制造与工程',
+    title: '工程租赁报价',
+    tool: '询价与改址报价台',
+    pain: '客户先问设备租金，又补了工时，最后把施工地点换了。',
+    how: '把聊天记录里的工时、地址、机型和费用条件整理到询价单。变动时列出需重新核价的项目。',
+    q: '只变更施工地点，设备日租不变，旧报价还能原样发吗？',
+    a: '可以，日租没有变',
+    b: '先复查进出场和运输费用',
+    why: '地址可能改变运输距离和进出场成本。把受影响的项目单独列出来，请业务员确认后生成新版报价。',
+    id: 23,
+    right: 0,
+    rules: ['现场地址已确认', '工时已经确认', '运输费用已重算'],
+    flags: '110',
+    block: '列出需要重新核价的项目',
+    pass: '生成新版询价回复草稿',
+  },
+  {
+    group: '供应链与零售',
+    title: '跨境快消动销',
+    tool: '经销商周报工作台',
+    pain: '有的经销商上报箱数，有的上报件数，周报还有补报和更正。',
+    how: '按商品、周次与经销商保留原始来件，统一单位和统计期，标记更正记录，再生成能回查的周报。',
+    q: '同一经销商同一周发来一份完整更正表，应该把两份销量相加吗？',
+    a: '直接相加，防止漏算',
+    b: '采用确认后的更正版，原表留档',
+    why: '先确定是整表替换还是增量补报。整表替换时更新该周结果，保留旧表，只计算一次。',
+    id: 24,
+    right: 0,
+    rules: ['每箱件数已确认', '周次与统计范围一致', '已区分更正和增量'],
+    flags: '110',
+    block: '暂缓合并，请经销商澄清来件',
+    pass: '生成带原件索引的周报',
+  },
+];
+const el = (id) => document.getElementById(id);
+const tag = (name, text = '') => {
+  const n = document.createElement(name);
+  n.textContent = text;
+  return n;
+};
+const fmt = (n) => String(n).padStart(2, '0');
+const initial = (c) => [...c.flags].map((x) => x === '1');
+const entries = cases.map((c) => ({ first: null, choice: null, checks: initial(c), notes: '' }));
+let group = cases,
+  selected = 0;
+const active = () => cases[selected];
+const answer = () => entries[selected];
+const stage = el('sector');
+for (const g of new Set(cases.map((c) => c.group))) stage.append(new Option(g, g));
+function filter() {
+  const q = el('find').value.trim().toLowerCase();
+  group = cases.filter(
+    (c) =>
+      (!stage.value || c.group === stage.value) &&
+      [c.group, c.title, c.tool, c.pain, c.how, c.q].join(' ').toLowerCase().includes(q),
+  );
+  if (group.length && !group.includes(active())) selected = group[0].id - 1;
+  render();
+}
+stage.onchange = el('find').oninput = filter;
+el('clear').onclick = () => {
+  stage.value = '';
+  el('find').value = '';
+  filter();
+};
+function navigate(i) {
+  selected = i;
+  render();
+  if (matchMedia('(max-width:700px)').matches) el('case').scrollIntoView({ block: 'start' });
+  else window.scrollTo({ top: 0 });
+  el('name').focus({ preventScroll: true });
+}
+function updateIndex() {
+  const count = entries.filter((a) => a.choice !== null).length;
+  el('progress').textContent = '已作答 ' + count + ' / ' + cases.length;
+  el('catalog')
+    .querySelectorAll('button')
+    .forEach((b, i) => {
+      const a = entries[group[i].id - 1];
+      const done = a.choice !== null;
+      b.lastChild.textContent = done ? (a.choice === group[i].right ? '✓' : '↺') : '';
+      b.lastChild.setAttribute(
+        'aria-label',
+        done ? (a.choice === group[i].right ? '答对' : '可再试') : '未答',
+      );
+    });
+}
+function renderIndex() {
+  const nav = el('catalog');
+  nav.replaceChildren();
+  if (!group.length) nav.append(tag('p', '无匹配案例'));
+  for (const c of group) {
+    const b = tag('button');
+    b.append(tag('i', fmt(c.id)), tag('span', c.title), tag('em'));
+    b.setAttribute('aria-current', String(c === active()));
+    b.onclick = () => navigate(c.id - 1);
+    nav.append(b);
+  }
+  const current = nav.querySelector('[aria-current=true]');
+  if (current) {
+    const r = current.getBoundingClientRect(),
+      box = nav.getBoundingClientRect();
+    if (r.bottom > box.bottom || r.top < box.top) nav.scrollTop += r.top - box.top - 15;
+    if (r.right > box.right || r.left < box.left) nav.scrollLeft += r.left - box.left - 12;
+  }
+  updateIndex();
+}
+function showChoice() {
+  const c = active(),
+    a = answer();
+  const choices = el('answers').children;
+  const why = el('why');
+  why.replaceChildren();
+  for (let i = 0; i < 2; i++) {
+    choices[i].className =
+      a.choice === null ? '' : i === c.right ? 'yes' : a.choice === i ? 'no' : '';
+    choices[i].setAttribute('aria-pressed', String(i === a.choice));
+  }
+  if (a.choice !== null) {
+    const title = a.choice === c.right ? '判断正确。' : '建议选 ' + (c.right ? 'B' : 'A') + '。';
+    why.append(tag('strong', title), document.createTextNode(c.why));
+  }
+  updateIndex();
+}
+function result(c, a) {
+  const missing = c.rules.filter((_, i) => !a.checks[i]);
+  return {
+    ok: !missing.length,
+    title: missing.length ? c.block : c.pass,
+    reason: missing.length
+      ? '还要确认的条件包括 ' + missing.join('、') + '。'
+      : '这三项条件已满足，可以进入下一步。',
+  };
+}
+function decide() {
+  const r = result(active(), answer());
+  el('route').classList.toggle('ok', r.ok);
+  el('route').replaceChildren(tag('strong', r.title), tag('span', r.reason));
+}
+function renderRules() {
+  const c = active(),
+    a = answer(),
+    box = el('rules');
+  box.replaceChildren();
+  c.rules.forEach((r, i) => {
+    const label = tag('label'),
+      check = tag('input');
+    check.type = 'checkbox';
+    check.checked = a.checks[i];
+    check.onchange = () => {
+      a.checks[i] = check.checked;
+      decide();
+    };
+    label.append(check, tag('span', r));
+    box.append(label);
+  });
+  decide();
+}
+el('reset').onclick = () => {
+  answer().checks = initial(active());
+  renderRules();
+};
+function render() {
+  el('case').hidden = !group.length;
+  el('blank').hidden = !!group.length;
+  renderIndex();
+  if (!group.length) return;
+  const c = active(),
+    a = answer();
+  el('crumb').textContent = '案例 ' + fmt(c.id) + '　/　' + c.group;
+  for (const [id, value] of Object.entries({
+    name: c.title,
+    story: c.pain,
+    exercise: c.q,
+    tool: c.tool,
+    brief: c.how,
+  }))
+    el(id).textContent = value;
+  el('answers').replaceChildren();
+  [c.a, c.b].forEach((text, i) => {
+    const b = tag('button');
+    b.append(tag('b', i ? 'B' : 'A'), tag('span', text));
+    b.onclick = () => {
+      if (a.first === null) a.first = i;
+      a.choice = i;
+      showChoice();
+    };
+    el('answers').append(b);
+  });
+  showChoice();
+  renderRules();
+  el('notes').value = a.notes;
+  el('next').disabled = el('prev').disabled = group.length < 2;
+}
+el('notes').oninput = (e) => (answer().notes = e.target.value);
+function move(step) {
+  const i = (group.indexOf(active()) + step + group.length) % group.length;
+  navigate(group[i].id - 1);
+}
+el('next').onclick = () => move(1);
+el('prev').onclick = () => move(-1);
+el('output').onclick = () => {
+  const used = cases.filter(
+    (c, i) =>
+      entries[i].choice !== null ||
+      entries[i].notes.trim() ||
+      entries[i].checks.join() !== initial(c).join(),
+  );
+  const lines = [
+    '万极 FDE 案例练习记录',
+    '已作答 ' + entries.filter((a) => a.choice !== null).length + ' / ' + cases.length,
+    '',
+  ];
+  for (const c of used) {
+    const a = entries[c.id - 1],
+      r = result(c, a);
+    const pick = (i) => (i === null ? '尚未作答' : i ? 'B · ' + c.b : 'A · ' + c.a);
+    lines.push(
+      fmt(c.id) + '　' + c.title,
+      c.q,
+      '第一次选择　' + pick(a.first),
+      '当前选择　' + pick(a.choice),
+    );
+    if (a.choice !== null) lines.push('参考判断　' + pick(c.right), c.why);
+    lines.push(
+      '验收条件',
+      ...c.rules.map((s, j) => (a.checks[j] ? '[x] ' : '[ ] ') + s),
+      '下一步　' + r.title,
+      r.reason,
+      '交接说明　' + (a.notes.trim() || '未填写'),
+      '',
+    );
+  }
+  if (!used.length) lines.push('尚未填写练习，可以从一道验收题开始。');
+  const u = URL.createObjectURL(new Blob([lines.join('\n')], { type: 'text/plain;charset=utf-8' }));
+  const a = tag('a');
+  a.download =
+    '练习记录-万极FDE案例-' + new Date().toLocaleDateString('sv-SE').replace(/-/g, '') + '.txt';
+  a.href = u;
+  document.body.append(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(u), 5000);
+};
+render();
+</script>
+
+</body>
+</html>
+
